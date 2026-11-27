@@ -5,7 +5,7 @@ This is my personal nix flake for [Mos9527's SonyHeadphonesClient](https://githu
 1. Add the input to `flake.nix`
 ```nix
 inputs = {
-  sony-headphones-client.url = "github:Goooosi/SonyHeadphoneClient-flake";
+  sony-headphones-client.url = "github:Goooosi/SonyHeadphonesClient-flake";
 };
 ```
 2. Add the package to you either home packages or system packages and enable bluetooth
