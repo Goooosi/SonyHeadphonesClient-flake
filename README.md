@@ -1,0 +1,22 @@
+# SonyHeadphonesClient
+This is my personal nix flake for [Mos9527's SonyHeadphonesClient](https://github.com/mos9527/SonyHeadphonesClient) 
+# Installation
+
+1. Add the input to `flake.nix`
+```nix
+inputs = {
+  sony-headphones-client.url = "github:Goooosi/SonyHeadphoneClient-flake";
+};
+```
+2. Add the package to you either home packages or system packages and enable bluetooth
+```nix
+environment.systemPackages = [
+  inputs.sony-headphones-client.packages.${pkgs.stdenv.hostPlatform.system}.default
+];
+
+home.packages = [
+  inputs.sony-headphones-client.packages.${pkgs.stdenv.hostPlatform.system}.default
+];
+
+hardware.bluetooth.enable = true;
+```
