@@ -38,6 +38,7 @@ jobs:
             update sources.json
 
             check with build workflow
-          labels: automated
-                  dependencies
+          labels: |
+              automated
+              dependencies
  
