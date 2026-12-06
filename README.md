@@ -1,7 +1,8 @@
 # SonyHeadphonesClient
 This is my personal nix flake for [Mos9527's SonyHeadphonesClient](https://github.com/mos9527/SonyHeadphonesClient) 
 # Installation
-
+> [!WARNING]  
+> This only works on x86_64 as I do not have any other devices to test a build on.
 1. Add the input to `flake.nix`
 ```nix
 inputs = {
