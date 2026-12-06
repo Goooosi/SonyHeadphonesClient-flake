@@ -28,34 +28,18 @@
 }:
 let
 
-  src = fetchFromGitHub {
-    owner = "mos9527";
-    repo = "SonyHeadphonesClient";
-    rev = "40f6d291f6c746e25096fd2a8fbd03302966ac1c";
-    hash = "sha256-+SsDPKUhwpYcSFEYlX4W4/smIW2xdwKTczRFtvYHz6A=";
-  };
-  fmt = fetchFromGitHub {
-    owner = "fmtlib";
-    repo = "fmt";
-    rev = "12.1.0";
-    hash = "sha256-ZmI1Dv0ZabPlxa02OpERI47jp7zFfjpeWCy1WyuPYZ0=";
-  };
-  # Required patch defined in the CMakeList
-  sdl3-src = applyPatches {
-    src = fetchFromGitHub {
-      owner = "libsdl-org";
-      repo = "SDL";
-      tag = "release-3.2.26";
-      hash = "sha256-edcub/zeho4mB3tItp+PSD5l+H6jUPm3seiBP6ppT0k="; 
-    };
-    patches = [ "${src}/contrib/SDL-disable-dynapi.patch" ];
+  sources = builtins.fromJSON (builtins.readFile ./sources.json);
+  fetch = s: fetchFromGitHub {
+    inherit (s) owner repo hash;
+    rev = s.ref;
   };
 
-  imgui = fetchFromGitHub {
-    owner = "ocornut";
-    repo = "imgui";
-    rev = "v1.92.7";
-    hash = "sha256-wHJliNAMMLpfy2R3weHIPOtaJiZMPxk2S/n7uJPLvzM=";
+  src = fetch sources.shc;
+  fmt-src = fetch sources.fmt;
+  imgui-src = fetch sources.imgui;
+  sdl3-src = applyPatches {
+    src = fetch sources.sdl3;
+    patches = [ "${src}/contrib/SDL-disable-dynapi.patch" ];
   };
   
   runtimeLibs = [
@@ -74,7 +58,7 @@ let
 in
 stdenv.mkDerivation {
   pname = "SonyHeadphonesClient";
-  version = "v1-compat-20261128";
+  version = sources.shc.version;
   inherit src;
 
   nativeBuildInputs = [
@@ -91,9 +75,9 @@ stdenv.mkDerivation {
   cmakeFlags = [
     "-DFETCHCONTENT_TRY_FIND_PACKAGE_MODE=ALWAYS"
     "-DFETCHCONTENT_FULLY_DISCONNECTED=ON"
-    "-DFETCHCONTENT_SOURCE_DIR_FMT=${fmt}"
+    "-DFETCHCONTENT_SOURCE_DIR_FMT=${fmt-src}"
     "-DFETCHCONTENT_SOURCE_DIR_SDL3=${sdl3-src}"
-    "-DFETCHCONTENT_SOURCE_DIR_IMGUI=${imgui}"
+    "-DFETCHCONTENT_SOURCE_DIR_IMGUI=${imgui-src}"
     "-DMDR_BUILD_TESTING=OFF"
     "-DMDR_BUILD_SHARED=OFF"
   ];

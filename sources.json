@@ -1,0 +1,27 @@
+{
+  "shc": {
+    "owner": "mos9527",
+    "repo": "SonyHeadphonesClient",
+    "ref": "40f6d291f6c746e25096fd2a8fbd03302966ac1c",
+    "hash": "sha256-+SsDPKUhwpYcSFEYlX4W4/smIW2xdwKTczRFtvYHz6A="",
+    "version": "v1-compat-20261128"
+  },
+  "fmt": {
+    "owner": "fmtlib",
+    "repo": "fmt",
+    "ref": "12.1.0",
+    "hash": "sha256-ZmI1Dv0ZabPlxa02OpERI47jp7zFfjpeWCy1WyuPYZ0="
+  },
+  "sdl3": {
+    "owner": "libsdl-org",
+    "repo": "SDL",
+    "ref": "release-3.2.26",
+    "hash": "sha256-edcub/zeho4mB3tItp+PSD5l+H6jUPm3seiBP6ppT0k="
+  },
+  "imgui": {
+    "owner": "ocornut",
+    "repo": "imgui",
+    "ref": "v1.92.7",
+    "hash": "sha256-wHJliNAMMLpfy2R3weHIPOtaJiZMPxk2S/n7uJPLvzM="
+  }
+}

@@ -1,0 +1,43 @@
+name: update-sources
+ 
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+ 
+permissions:
+  contents: write
+  pull-requests: write
+ 
+concurrency:
+  group: update-sources
+  cancel-in-progress: false
+ 
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: DeterminateSystems/nix-installer-action@main
+ 
+      - name: Check for updates
+        id: update
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: ./update-sources.sh
+ 
+      - name: Open PR
+        if: steps.update.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: update-sources
+          add-paths: sources.json
+          commit-message: "chore: update sources"
+          title: "chore: update sources"
+          body: |
+            update sources.json
+
+            check with build workflow
+          labels: automated
+                  dependencies
+ 
