@@ -11,13 +11,16 @@ inputs = {
 ```
 2. Add the package to you either home packages or system packages and enable bluetooth
 ```nix
-environment.systemPackages = [
-  inputs.sony-headphones-client.packages.${pkgs.stdenv.hostPlatform.system}.default
-];
+{ inputs, ... }:
+{
+  environment.systemPackages = [
+    inputs.sony-headphones-client.packages.${pkgs.stdenv.hostPlatform.system}.default
+  ];
 
-home.packages = [
-  inputs.sony-headphones-client.packages.${pkgs.stdenv.hostPlatform.system}.default
-];
+  home.packages = [
+    inputs.sony-headphones-client.packages.${pkgs.stdenv.hostPlatform.system}.default
+  ];
 
-hardware.bluetooth.enable = true;
+  hardware.bluetooth.enable = true;
+}
 ```
