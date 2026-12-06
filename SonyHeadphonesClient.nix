@@ -31,8 +31,8 @@ let
   src = fetchFromGitHub {
     owner = "mos9527";
     repo = "SonyHeadphonesClient";
-    rev = "17c7cd51e70740782828dd5c3d1432a9b3364684";
-    hash = "sha256-OTm5SOWBvL98ltudyVVI9ctXI3ZO8ZQiHiYs5pyUZyo=";
+    rev = "40f6d291f6c746e25096fd2a8fbd03302966ac1c";
+    hash = "sha256-+SsDPKUhwpYcSFEYlX4W4/smIW2xdwKTczRFtvYHz6A=";
   };
   fmt = fetchFromGitHub {
     owner = "fmtlib";
@@ -74,7 +74,7 @@ let
 in
 stdenv.mkDerivation {
   pname = "SonyHeadphonesClient";
-  version = "unstable-2026-11-16";
+  version = "v1-compat-20261128";
   inherit src;
 
   nativeBuildInputs = [
