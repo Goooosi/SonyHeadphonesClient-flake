@@ -54,18 +54,18 @@ log "Looking up $OWNER/$REPO@$BRANCH"
 rev=$(git ls-remote "https://github.com/$OWNER/$REPO.git" "refs/heads/$BRANCH" | cut -f1)
 [[ -n "$rev" ]] || { echo "could not resolve $BRANCH" >&2; exit 1; }
 
-old_rev=$(get .client.ref)
-old_hash=$(get .client.hash)
+old_rev=$(get .shc.ref)
+old_hash=$(get .shc.hash)
 if [[ "$rev" != "$old_rev" || -z "$old_hash" ]]; then
-  log "client: ${old_rev:-none} -> $rev"
+  log "shc: ${old_rev:-none} -> $rev"
   hash=$(prefetch "$OWNER" "$REPO" "$rev")
-  set_entry client "$OWNER" "$REPO" "$rev" "$hash"
+  set_entry shc "$OWNER" "$REPO" "$rev" "$hash"
   date=$(api "https://api.github.com/repos/$OWNER/$REPO/commits/$rev" \
     | jq -r '.commit.committer.date[:10]')
   tmp=$(mktemp)
-  jq --arg v "unstable-$date" '.client.version = $v' "$SOURCES" >"$tmp" && mv "$tmp" "$SOURCES"
+  jq --arg v "unstable-$date" '.shc.version = $v' "$SOURCES" >"$tmp" && mv "$tmp" "$SOURCES"
 else
-  log "client: up to date ($rev)"
+  log "shc: up to date ($rev)"
 fi
 
 log "Reading dependency pins from contrib/CMakeLists.txt@$rev"
