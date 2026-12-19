@@ -12,16 +12,16 @@
     "repo": "imgui"
   },
   "sdl3": {
-    "hash": "sha256-edcub/zeho4mB3tItp+PSD5l+H6jUPm3seiBP6ppT0k=",
+    "hash": "sha256-v7vWXKpKV8m0hH7bZOZbFU2YA7Z9meNLlZVTI7Isyho=",
     "owner": "libsdl-org",
-    "ref": "release-3.2.26",
+    "ref": "release-3.4.22",
     "repo": "SDL"
   },
   "shc": {
-    "hash": "sha256-+SsDPKUhwpYcSFEYlX4W4/smIW2xdwKTczRFtvYHz6A=",
+    "hash": "sha256-H8ysYiQXnncnCdOnUCqZNj1clK+Lhj23Kzrg1DYgb8E=",
     "owner": "mos9527",
-    "ref": "40f6d291f6c746e25096fd2a8fbd03302966ac1c",
+    "ref": "6d6296ad48e02d58a9d1eb65a6f546a3a8069824",
     "repo": "SonyHeadphonesClient",
-    "version": "v1-compat-20261128"
+    "version": "unstable-2026-12-08"
   }
 }
