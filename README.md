@@ -6,23 +6,23 @@ This is my personal nix flake for [Mos9527's SonyHeadphonesClient](https://githu
 1. Add the input to `flake.nix`
 ```nix
 inputs = {
-  sony-headphones-client.url = "github:Goooosi/SonyHeadphonesClient-flake";
+  SonyHeadphonesClient.url = "github:Goooosi/SonyHeadphonesClient-flake";
 };
 ```
-2. Add the package to you either home packages or system packages and enable bluetooth
+2. Enable it and add the flags you want and enable bluetooth
 ```nix
 { inputs, ... }:
 {
-  environment.systemPackages = [
-    inputs.sony-headphones-client.packages.${pkgs.stdenv.hostPlatform.system}.default
-  ];
+  # or use inputs.SonyHeadphonesClient.nixosModules.default 
+  imports = [ inputs.SonyHeadphonesClient.homeModules.default ];
 
-  home.packages = [
-    inputs.sony-headphones-client.packages.${pkgs.stdenv.hostPlatform.system}.default
-  ];
-  
+  programs.SonyHeadphonesClient = {
+    enable = true;
+    pauseMediaOnRemove = false;
+    mpris.enable = false
+  };
+  # MPRIS enables the MPRIS-Proxy option for metadata
+  # and to make the pauseMediaOnRemove feature work
   hardware.bluetooth.enable = true;
-  # enable the mpris-proxy for metadata and for the --pause-media-on-remove flag
-  services.mpris-proxy.enable = true;
 }
 ```
