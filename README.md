@@ -19,7 +19,7 @@ inputs = {
   programs.SonyHeadphonesClient = {
     enable = true;
     pauseMediaOnRemove = false;
-    mpris.enable = false
+    mpris.enable = false;
   };
   # MPRIS enables the MPRIS-Proxy option for metadata
   # and to make the pauseMediaOnRemove feature work
