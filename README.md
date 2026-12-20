@@ -20,7 +20,9 @@ inputs = {
   home.packages = [
     inputs.sony-headphones-client.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
-
+  
   hardware.bluetooth.enable = true;
+  # enable the mpris-proxy for metadata and for the --pause-media-on-remove flag
+  services.mpris-proxy.enable = true;
 }
 ```
