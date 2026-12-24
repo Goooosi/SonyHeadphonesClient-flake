@@ -18,10 +18,10 @@
     "repo": "SDL"
   },
   "shc": {
-    "hash": "sha256-H8ysYiQXnncnCdOnUCqZNj1clK+Lhj23Kzrg1DYgb8E=",
+    "hash": "sha256-wfAFXTFf3SOMa2NcqPCxhJhBC1y1oMw3RblLTOpNCNM=",
     "owner": "mos9527",
-    "ref": "6d6296ad48e02d58a9d1eb65a6f546a3a8069824",
+    "ref": "5e02de265e1256f0ae4fe5788495de4c1460a9e2",
     "repo": "SonyHeadphonesClient",
-    "version": "unstable-2026-12-08"
+    "version": "unstable-2026-12-24"
   }
 }
